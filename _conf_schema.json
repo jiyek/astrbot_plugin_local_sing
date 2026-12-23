@@ -1,0 +1,65 @@
+{
+    "enabled": {
+        "description": "启用唱歌功能",
+        "type": "bool",
+        "default": true,
+        "hint": "关闭后指令和自然语言都不会发送歌曲。"
+    },
+    "songs_dir": {
+        "description": "曲库目录",
+        "type": "string",
+        "default": "",
+        "hint": "留空就用插件目录下的 songs/；也可以填任意目录（支持绝对路径，例如 /path/to/songs）。<br><a href=\"/api/plug/astrbot_plugin_local_sing/open-songs\" target=\"_blank\" rel=\"noopener\">📂 打开曲库管理页（可查看 / 直接上传歌曲）</a>"
+    },
+    "send_mode": {
+        "description": "发送方式",
+        "type": "string",
+        "options": [
+            "file",
+            "record"
+        ],
+        "default": "file",
+        "hint": "file：发送 MP3 文件，适合 3–5 分钟完整歌曲；record：发送语音消息，QQ 对长语音限制很严，可能失败。"
+    },
+    "mp3_bitrate": {
+        "description": "MP3 码率",
+        "type": "string",
+        "options": [
+            "128k",
+            "192k",
+            "320k"
+        ],
+        "default": "192k",
+        "hint": "码率越高文件越大；320k 转换更慢。"
+    },
+    "max_cache_mb": {
+        "description": "转码缓存总容量（MB）",
+        "type": "int",
+        "default": 256,
+        "hint": "最小为 1 MB。在插件数据目录清理失效缓存，超额时优先淘汰较久未播放的 MP3。发送中的文件会保留到发送结束。"
+    },
+    "avoid_repeat": {
+        "description": "避免连续重复",
+        "type": "bool",
+        "default": true,
+        "hint": "随机点歌时尽量不选上一首；指定歌名时不受此限制。"
+    },
+    "cooldown_seconds": {
+        "description": "点歌冷却（秒）",
+        "type": "int",
+        "default": 0,
+        "hint": "填 0 表示不限制；大于 0 时同一会话在这个时间内只能点一次。"
+    },
+    "miss_reply": {
+        "description": "点不到时的回复模板",
+        "type": "string",
+        "default": "",
+        "hint": "留空使用内置的人格化台词。可用 {title} 表示用户点的歌名，{songs} 表示现有曲目列表（默认不列，想要才写）。"
+    },
+    "song_aliases": {
+        "description": "歌曲别名",
+        "type": "dict",
+        "default": {},
+        "hint": "键是用户可能说的别名，值是曲目标题里的片段，例如 {\"千本樱\": \"Senbonzakura\"}。"
+    }
+}

@@ -1,0 +1,8 @@
+name: astrbot_plugin_local_sing
+display_name: 本地曲库唱歌
+desc: 随机唱歌或按歌名点歌：曲库里有就发对应歌曲，没有时按人格设定回复。支持 /唱歌 指令和自然语言。
+version: v1.4.0
+author: jiyek
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp
